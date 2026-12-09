@@ -21,6 +21,8 @@ RewriteCond %{THE_REQUEST} \s/+digitalizar-documentos\.html[\s?] [NC]
 RewriteRule ^digitalizar-documentos\.html$ /digitalizar-documentos [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+contacto\.html[\s?] [NC]
 RewriteRule ^contacto\.html$ /contacto [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+facturacion-a-medida\.html[\s?] [NC]
+RewriteRule ^facturacion-a-medida\.html$ /facturacion-a-medida [R=301,L]
 
 # Redirect previous product URLs to Factura-te.
 RewriteRule ^elautonomoeficiente(?:/(?:index\.html|elautonomoeficiente\.html)?)?$ /factura-te/ [R=301,L]
@@ -40,9 +42,9 @@ RewriteRule ^(automatizacion-email|automatizaciones|avisos-whatsapp-telegram|ges
 RewriteRule ^(adios-excel|plan-base|plan-avanzado)(\.html)?/?$ / [R=301,L]
 
 # Normalize public HTML aliases and trailing slashes.
-RewriteCond %{THE_REQUEST} \s/+(base-digital|sobre-mi|automatizacion-tareas|desarrollo-software-merida|presentacion-empresas)\.html[\s?] [NC]
-RewriteRule ^(base-digital|sobre-mi|automatizacion-tareas|desarrollo-software-merida|presentacion-empresas)\.html$ /$1 [R=301,L]
-RewriteRule ^(base-digital|sobre-mi|contacto|automatizacion-tareas|digitalizar-documentos|desarrollo-software-merida|presentacion-empresas)/$ /$1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(base-digital|sobre-mi|automatizacion-tareas|desarrollo-software-merida|presentacion-empresas|facturacion-a-medida)\.html[\s?] [NC]
+RewriteRule ^(base-digital|sobre-mi|automatizacion-tareas|desarrollo-software-merida|presentacion-empresas|facturacion-a-medida)\.html$ /$1 [R=301,L]
+RewriteRule ^(base-digital|sobre-mi|contacto|automatizacion-tareas|digitalizar-documentos|desarrollo-software-merida|presentacion-empresas|facturacion-a-medida)/$ /$1 [R=301,L]
 
 # Serve clean URLs from the current static HTML files.
 RewriteRule ^base-digital/?$ base-digital.html [L]
@@ -53,3 +55,4 @@ RewriteRule ^contacto/?$ contacto.html [L]
 RewriteRule ^automatizacion-tareas/?$ automatizacion-tareas.html [L]
 RewriteRule ^desarrollo-software-merida/?$ desarrollo-software-merida.html [L]
 RewriteRule ^presentacion-empresas/?$ presentacion-empresas.html [L]
+RewriteRule ^facturacion-a-medida/?$ facturacion-a-medida.html [L]
