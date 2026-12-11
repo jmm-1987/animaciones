@@ -12,6 +12,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
+    <script>
+        if (
+            window.matchMedia('(max-width: 700px)').matches &&
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            !window.location.hash
+        ) {
+            document.documentElement.classList.add('hero-intro-mobile');
+        }
+    </script>
+
     <style>
         :root {
             --navy: #101e32;
@@ -1285,6 +1295,70 @@
                 font-size: 16px;
             }
 
+            .hero-intro-mobile header {
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .65s ease;
+            }
+
+            .hero-intro-mobile .hero .eyebrow,
+            .hero-intro-mobile .hero h1,
+            .hero-intro-mobile .hero p,
+            .hero-intro-mobile .hero .scroll-indicator {
+                opacity: 0;
+                transform: translateY(20px);
+                transition:
+                    opacity .65s ease,
+                    transform .65s cubic-bezier(.2, .8, .2, 1);
+            }
+
+            .hero-intro-mobile .hero .sello {
+                opacity: 0;
+                transform: translate(var(--intro-x, 0px), var(--intro-y, 0px));
+                transition: none;
+            }
+
+            .hero-intro-mobile.hero-intro-ready .hero .sello {
+                opacity: 1;
+            }
+
+            .hero-intro-mobile.hero-intro-revealing header {
+                opacity: 1;
+                pointer-events: auto;
+                transition-delay: .3s;
+            }
+
+            .hero-intro-mobile.hero-intro-revealing .hero .eyebrow,
+            .hero-intro-mobile.hero-intro-revealing .hero h1,
+            .hero-intro-mobile.hero-intro-revealing .hero p,
+            .hero-intro-mobile.hero-intro-revealing .hero .scroll-indicator {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            .hero-intro-mobile.hero-intro-revealing .hero .eyebrow {
+                transition-delay: .12s;
+            }
+
+            .hero-intro-mobile.hero-intro-revealing .hero h1 {
+                transition-delay: .3s;
+            }
+
+            .hero-intro-mobile.hero-intro-revealing .hero p {
+                transition-delay: .5s;
+            }
+
+            .hero-intro-mobile.hero-intro-revealing .hero .scroll-indicator {
+                transition-delay: .8s;
+            }
+
+            .hero-intro-mobile.hero-intro-revealing .hero .sello {
+                transform: translate(0, 0);
+                transition:
+                    transform 1.2s cubic-bezier(.2, .8, .2, 1),
+                    opacity .45s ease;
+            }
+
             .sello {
                 --s: 128px;
                 gap: 12px;
@@ -2378,6 +2452,42 @@
 </footer>
 
 <script>
+
+    const heroIntroRoot = document.documentElement;
+
+    if (heroIntroRoot.classList.contains('hero-intro-mobile')) {
+        const startHeroIntro = () => {
+            const seal = document.getElementById('sello');
+
+            if (!seal || window.scrollY > 0) {
+                heroIntroRoot.classList.remove('hero-intro-mobile');
+                return;
+            }
+
+            const bounds = seal.getBoundingClientRect();
+            const viewportHeight = window.visualViewport
+                ? window.visualViewport.height
+                : window.innerHeight;
+
+            seal.style.setProperty(
+                '--intro-x',
+                `${window.innerWidth / 2 - (bounds.left + bounds.width / 2)}px`
+            );
+            seal.style.setProperty(
+                '--intro-y',
+                `${viewportHeight / 2 - (bounds.top + bounds.height / 2)}px`
+            );
+
+            window.requestAnimationFrame(() => {
+                heroIntroRoot.classList.add('hero-intro-ready');
+                window.setTimeout(() => {
+                    heroIntroRoot.classList.add('hero-intro-revealing');
+                }, 1500);
+            });
+        };
+
+        window.requestAnimationFrame(startHeroIntro);
+    }
 
     const reducedMotion = window.matchMedia(
         '(prefers-reduced-motion: reduce)'
