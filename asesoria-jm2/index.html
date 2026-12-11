@@ -1,0 +1,2767 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101e32">
+    <meta name="description" content="Asesoría fiscal personalizada, sistemas de facturación a medida y soporte tecnológico integral para autónomos en Mérida.">
+    <title>JM2 | Asesoría Fiscal & Tecnología</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #101e32;
+            --blue: #254b79;
+            --gold: #ad9262;
+            --cream: #f5f4ef;
+            --white: #ffffff;
+            --muted: #657080;
+            --line: #dedfdc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--navy);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: -2px;
+        }
+
+        p {
+            line-height: 1.8;
+        }
+
+        .container {
+            width: min(1320px, 88%);
+            margin: auto;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .gold {
+            color: var(--gold);
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            padding: 19px 30px;
+            background: var(--navy);
+            color: white;
+            border: 1px solid var(--navy);
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .button:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .button-light {
+            background: white;
+            color: var(--navy);
+            border-color: white;
+        }
+
+        /* BARRA DE PROGRESO */
+
+        #progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gold);
+            z-index: 200;
+        }
+
+        /* NAVEGACIÓN Y LOGOTIPO */
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(245, 244, 239, .94);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(16, 30, 50, .08);
+        }
+
+        nav {
+            min-height: 86px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .brand-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-top: 7px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            font-size: 13px;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* PORTADA */
+
+        .hero {
+            min-height: 100svh;
+            padding: 170px 0 90px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 78% 24%, rgba(37, 75, 121, .46), transparent 38%),
+                var(--navy);
+            color: var(--white);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            max-width: 980px;
+        }
+
+        .hero .eyebrow {
+            color: #d7c19a;
+        }
+
+        .hero h1 {
+            max-width: 760px;
+            font-size: clamp(52px, 6vw, 92px);
+            margin: 30px 0;
+        }
+
+        .hero .gold {
+            color: #d7c19a;
+        }
+
+        .hero p {
+            max-width: 550px;
+            font-size: 18px;
+            color: rgba(245, 244, 239, .78);
+            margin-bottom: 35px;
+        }
+
+        .sello {
+            --s: 136px;
+            --noche: var(--navy);
+            --oro: var(--gold);
+            --oro2: #d7c19a;
+            --marfil: var(--cream);
+            --gris: rgba(245, 244, 239, .68);
+            position: relative;
+            width: fit-content;
+            margin: 44px auto 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            color: var(--marfil);
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .sello *,
+        .sello *::before,
+        .sello *::after {
+            box-sizing: border-box;
+        }
+
+        .sello .disco {
+            position: relative;
+            width: var(--s);
+            height: var(--s);
+            flex: none;
+            display: grid;
+            place-items: center;
+            transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .sello svg.anillo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            animation: sello-gira 22s linear infinite;
+        }
+
+        .sello .anillo text {
+            font: 700 9.4px 'DM Sans', Arial, sans-serif;
+            letter-spacing: .2em;
+            fill: var(--oro2);
+            text-transform: uppercase;
+        }
+
+        .sello .aro {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(179, 149, 96, .4);
+        }
+
+        .sello .aro::before {
+            content: "";
+            position: absolute;
+            inset: -7px;
+            border-radius: 50%;
+            border: 1px solid rgba(179, 149, 96, .15);
+        }
+
+        .sello .nucleo {
+            position: relative;
+            width: calc(var(--s) * .56);
+            height: calc(var(--s) * .56);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: linear-gradient(145deg, #c9ab75, #8f7545 55%, #c4a56e);
+            box-shadow: 0 10px 30px -8px rgba(179, 149, 96, .6), inset 0 1px 0 rgba(255, 255, 255, .33);
+            color: var(--noche);
+            transition: box-shadow .4s, transform .4s;
+        }
+
+        .sello .nucleo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .53) 50%, transparent 65%);
+            transform: translateX(-120%);
+            animation: sello-brillo 4.5s ease-in-out 1.2s infinite;
+        }
+
+        .sello .mono {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-size: calc(var(--s) * .2);
+            line-height: 1;
+            transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .3s;
+        }
+
+        .sello .mono::after {
+            content: "";
+            display: block;
+            height: 1.5px;
+            background: currentColor;
+            margin-top: 3px;
+            opacity: .7;
+        }
+
+        .sello .flecha {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            opacity: 0;
+            transform: translateY(-14px);
+            transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .3s;
+        }
+
+        .sello .flecha path {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .sello .txt {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .sello .txt b {
+            font-family: 'DM Serif Display', Georgia, serif;
+            font-weight: 400;
+            font-size: 26px;
+            line-height: 1;
+        }
+
+        .sello .txt b em {
+            color: var(--oro);
+        }
+
+        .sello:hover .nucleo,
+        .sello:focus-visible .nucleo {
+            transform: scale(1.08);
+            box-shadow: 0 14px 40px -6px rgba(216, 191, 138, .67), inset 0 1px 0 rgba(255, 255, 255, .4);
+        }
+
+        .sello:hover .mono,
+        .sello:focus-visible .mono {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        .sello:hover .flecha,
+        .sello:focus-visible .flecha {
+            opacity: 1;
+            transform: none;
+        }
+
+        .sello:hover .anillo,
+        .sello:focus-visible .anillo {
+            animation-duration: 7s;
+        }
+
+        .sello:focus-visible {
+            outline: 2px solid var(--oro2);
+            outline-offset: 10px;
+            border-radius: 80px;
+        }
+
+        .sello.pulsado .nucleo {
+            transform: scale(.94);
+        }
+
+        .sello .onda {
+            position: absolute;
+            left: calc(var(--s) / 2);
+            top: calc(var(--s) / 2);
+            width: 10px;
+            height: 10px;
+            margin: -5px;
+            border-radius: 50%;
+            border: 1.5px solid var(--oro2);
+            pointer-events: none;
+            animation: sello-onda .9s ease-out forwards;
+        }
+
+        @keyframes sello-gira {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes sello-brillo {
+            0%, 55% { transform: translateX(-120%); }
+            85%, 100% { transform: translateX(120%); }
+        }
+
+        @keyframes sello-onda {
+            to { transform: scale(26); opacity: 0; }
+        }
+
+        .scroll-indicator {
+            margin-top: 55px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: rgba(245, 244, 239, .68);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 45px;
+            background: var(--gold);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            50% { transform: scaleY(.5); }
+        }
+
+        /* STORYSCROLL */
+
+        .story {
+            position: relative;
+            z-index: 3;
+            background: #e8ebe8;
+            border-radius: 34px 34px 0 0;
+            box-shadow: 0 -24px 60px rgba(16, 30, 50, .18);
+            scroll-margin-top: 86px;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9%;
+        }
+
+        .chapters {
+            isolation: isolate;
+        }
+
+        .chapter-stack-space {
+            height: 100svh;
+        }
+
+        .sticky-visual {
+            position: sticky;
+            top: 86px;
+            height: calc(100vh - 86px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            align-self: start;
+        }
+
+        .chapter {
+            --card-top: 86px;
+            position: sticky;
+            top: var(--card-top);
+            z-index: 1;
+            min-height: calc(100svh - var(--card-top));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: clamp(32px, 4vw, 58px);
+            background: #fff;
+            border: 1px solid rgba(16, 30, 50, .08);
+            border-radius: 30px;
+            box-shadow:
+                0 -16px 38px rgba(16, 30, 50, .12),
+                0 18px 48px rgba(16, 30, 50, .08);
+        }
+
+        .chapter:nth-child(2) {
+            --card-top: 98px;
+            z-index: 2;
+        }
+
+        .chapter:nth-child(3) {
+            --card-top: 110px;
+            z-index: 3;
+        }
+
+        .chapter:nth-child(4) {
+            --card-top: 122px;
+            z-index: 4;
+        }
+
+        .chapter h2 {
+            font-size: clamp(38px, 4.8vw, 70px);
+            margin: 25px 0;
+        }
+
+        .chapter p {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 500px;
+        }
+
+        .chapter-number {
+            font-family: 'Manrope', sans-serif;
+            font-size: 80px;
+            font-weight: 800;
+            color: rgba(16, 30, 50, .08);
+            margin-bottom: 20px;
+        }
+
+        /* SMARTPHONE */
+
+        .phone {
+            width: 300px;
+            height: 610px;
+            background: #fff;
+            border: 9px solid #17212c;
+            border-radius: 45px;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 50px 90px rgba(16, 30, 50, .24),
+                inset 0 0 0 1px #aaa;
+            transform: rotate(-5deg);
+            transition: transform .8s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .phone[data-stage="1"] {
+            transform: rotate(3deg);
+        }
+
+        .phone[data-stage="2"] {
+            transform: rotate(0);
+        }
+
+        .phone[data-stage="3"] {
+            transform: rotate(-2deg);
+        }
+
+        .notch {
+            position: absolute;
+            width: 95px;
+            height: 24px;
+            border-radius: 20px;
+            background: #17212c;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .phone-status {
+            padding: 18px 17px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .screen {
+            position: absolute;
+            inset: 53px 0 0;
+            padding: 18px;
+            background: #fff;
+            opacity: 0;
+            transform: translateY(25px);
+            pointer-events: none;
+            transition: opacity .5s, transform .5s;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .screen.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .app-logo {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .app-label {
+            font-size: 10px;
+            color: var(--muted);
+            margin: 6px 0;
+        }
+
+        .screen h3 {
+            font-size: 20px;
+            margin: 20px 0 15px;
+        }
+
+        .balance-card {
+            padding: 20px 17px;
+            border-radius: 15px;
+            color: white;
+            background: linear-gradient(135deg, #101e32, #31547d);
+        }
+
+        .balance-card small {
+            font-size: 10px;
+            opacity: .8;
+        }
+
+        .balance-card strong {
+            display: block;
+            font-size: 30px;
+            letter-spacing: -1.5px;
+            margin: 6px 0;
+        }
+
+        .positive {
+            color: #a7d9bb;
+            font-size: 10px;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .mini-card {
+            padding: 12px;
+            background: #f0f2f5;
+            border-radius: 12px;
+        }
+
+        .mini-card small {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .mini-card strong {
+            display: block;
+            font-size: 19px;
+            margin-top: 5px;
+        }
+
+        .model-status {
+            display: block;
+            margin-top: 8px;
+            color: #287957;
+            font-size: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .transaction {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ebef;
+            font-size: 11px;
+        }
+
+        .transaction small {
+            display: block;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .app-button {
+            width: 100%;
+            background: var(--navy);
+            color: white;
+            padding: 13px;
+            border: 0;
+            border-radius: 9px;
+            font-size: 11px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        /* ESCÁNER DE FACTURAS */
+
+        .scan-area {
+            position: relative;
+            padding: 20px;
+            background: #edf0f3;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .invoice-paper {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 5px 20px #0000000c;
+            font-size: 10px;
+        }
+
+        .invoice-paper h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .invoice-paper p {
+            line-height: 2;
+        }
+
+        .invoice-paper hr {
+            border: 0;
+            border-top: 1px solid #ddd;
+            margin: 10px 0;
+        }
+
+        .scan-line {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            height: 2px;
+            background: #48aa83;
+            box-shadow: 0 0 18px #48aa83;
+            animation: scanning 3s infinite;
+        }
+
+        @keyframes scanning {
+            from { top: 10%; }
+            to { top: 90%; }
+        }
+
+        .scan-success {
+            margin: 15px 0;
+            font-size: 11px;
+            color: #287957;
+            background: #e9f6ed;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* CHAT CON EL ASESOR */
+
+        .advisor {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--navy);
+            color: #d6bd92;
+            font-weight: 800;
+        }
+
+        .advisor strong {
+            font-size: 12px;
+        }
+
+        .advisor small {
+            display: block;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .message {
+            padding: 14px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-size: 11px;
+            line-height: 1.7;
+            background: #eef0f3;
+            max-width: 92%;
+        }
+
+        .message.sent {
+            background: var(--navy);
+            color: white;
+            margin-left: auto;
+        }
+
+        /* PREVISIÓN FINANCIERA CON SCROLL */
+
+        .finance {
+            position: relative;
+            height: 260svh;
+            background: var(--navy);
+        }
+
+        .finance-pin {
+            position: sticky;
+            top: 86px;
+            height: calc(100svh - 86px);
+            display: grid;
+            grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+            grid-template-rows: minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(24px, 4vw, 60px);
+            padding: 40px clamp(24px, 5vw, 72px) 50px;
+            overflow: hidden;
+            color: var(--navy);
+            background: var(--white);
+            border-radius: 34px 34px 0 0;
+            border-top: 1px solid var(--line);
+            box-shadow: 0 -24px 60px rgba(16, 30, 50, .18);
+        }
+
+        .finance-copy {
+            align-self: center;
+            min-width: 0;
+        }
+
+        .finance-time {
+            display: inline-block;
+            padding: 5px 14px;
+            border: 1px solid var(--gold);
+            border-radius: 99px;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .finance-copy h2 {
+            max-width: 600px;
+            margin: 20px 0;
+            font-size: clamp(38px, 4.8vw, 68px);
+        }
+
+        .finance-copy p {
+            max-width: 520px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .finance-fit {
+            position: relative;
+            align-self: stretch;
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .finance-scene {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 660px;
+            height: 530px;
+            transform: translate(-50%, -50%) scale(var(--finance-scale, 1));
+            transform-origin: center;
+        }
+
+        .finance-day {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .finance-day small {
+            display: block;
+            font-weight: 700;
+        }
+
+        .finance-date {
+            display: block;
+            margin-top: 4px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 50px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .finance-orb {
+            position: relative;
+            display: grid;
+            width: 92px;
+            height: 92px;
+            place-items: center;
+            border-radius: 50%;
+        }
+
+        .finance-orb i {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--gold) calc(var(--progress, 0) * 1turn),
+                var(--line) 0
+            );
+            -webkit-mask: radial-gradient(closest-side, transparent 74%, #000 75%);
+            mask: radial-gradient(closest-side, transparent 74%, #000 75%);
+        }
+
+        .finance-orb span {
+            font-size: 14px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .finance-stats {
+            position: absolute;
+            top: 108px;
+            left: 0;
+            display: grid;
+            width: 100%;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .finance-stats > div,
+        .finance-chart,
+        .finance-split {
+            border: 1px solid rgba(16, 30, 50, .08);
+            border-radius: 16px;
+            background: var(--white);
+            box-shadow: 0 12px 32px rgba(16, 30, 50, .1);
+        }
+
+        .finance-stats > div {
+            padding: 14px 16px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .finance-number {
+            display: block;
+            margin-top: 2px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .finance-daily {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .finance-stats .finance-reserve {
+            color: var(--white);
+            background: var(--navy);
+        }
+
+        .finance-reserve .finance-daily {
+            color: #d3d9e1;
+        }
+
+        .finance-chart {
+            position: absolute;
+            top: 232px;
+            left: 0;
+            width: 100%;
+            height: 196px;
+            padding: 14px 18px;
+        }
+
+        .finance-legend {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 10px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .finance-legend i {
+            display: inline-block;
+            width: 16px;
+            height: 4px;
+            margin-right: 6px;
+            border-radius: 3px;
+            vertical-align: middle;
+        }
+
+        .finance-legend .income-key {
+            background: var(--gold);
+        }
+
+        .finance-legend .expense-key {
+            background: #8c98a8;
+        }
+
+        .finance-chart svg {
+            display: block;
+            width: 100%;
+            height: 140px;
+            overflow: visible;
+        }
+
+        .finance-split {
+            position: absolute;
+            top: 442px;
+            left: 0;
+            display: grid;
+            width: 100%;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            padding: 14px 18px;
+            font-size: 12px;
+        }
+
+        .finance-tax span {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .finance-tax b {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .finance-bar {
+            display: block;
+            height: 7px;
+            margin-top: 7px;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #e7e9ed;
+        }
+
+        .finance-bar i {
+            display: block;
+            width: 100%;
+            height: 100%;
+            transform: scaleX(var(--progress, 0));
+            transform-origin: left;
+            background: var(--gold);
+        }
+
+        .finance-demo {
+            position: absolute;
+            right: 24px;
+            bottom: 14px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* ATENCIÓN PERSONAL */
+
+        .personal {
+            padding: 150px 0;
+        }
+
+        .personal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 9%;
+        }
+
+        .personal-photo {
+            position: relative;
+        }
+
+        .personal-photo img {
+            height: 600px;
+        }
+
+        .photo-label {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            background: white;
+            padding: 22px;
+        }
+
+        .photo-label strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 400;
+        }
+
+        .photo-label small {
+            display: block;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .personal h2 {
+            font-size: clamp(40px, 4.5vw, 70px);
+            margin: 25px 0;
+        }
+
+        .personal p {
+            color: var(--muted);
+            font-size: 17px;
+            margin: 20px 0;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 26px;
+            color: var(--gold);
+            margin-top: 35px;
+        }
+
+        /* PREGUNTAS FRECUENTES */
+
+        .faq {
+            padding: 110px 0 120px;
+            background: white;
+        }
+
+        .faq-heading {
+            max-width: 760px;
+            margin-bottom: 55px;
+        }
+
+        .faq h2 {
+            font-size: clamp(40px, 5vw, 70px);
+            margin: 25px 0;
+        }
+
+        .faq-intro {
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .faq-list {
+            max-width: 920px;
+            border-top: 1px solid var(--line);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-item summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 26px 0;
+            color: var(--navy);
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            list-style: none;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: '+';
+            flex: 0 0 auto;
+            color: var(--gold);
+            font-family: Arial, sans-serif;
+            font-size: 26px;
+            font-weight: 300;
+        }
+
+        .faq-item[open] summary::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            max-width: 760px;
+            padding: 0 35px 25px 0;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        footer {
+            background: var(--navy);
+            color: white;
+            padding: 50px 0;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            font-size: 12px;
+            color: #b4bfcd;
+        }
+
+        /* ANIMACIONES DE ENTRADA */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition:
+                opacity .9s ease,
+                transform .9s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ADAPTACIÓN MÓVIL */
+
+        @media (max-width: 1000px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-grid {
+                gap: 35px;
+            }
+
+            .phone {
+                width: 275px;
+                height: 570px;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                min-height: 72px;
+            }
+
+            .brand svg {
+                width: 36px;
+                height: 36px;
+            }
+
+            .brand-name {
+                font-size: 22px;
+            }
+
+            .brand-subtitle {
+                font-size: 7px;
+                letter-spacing: 1px;
+            }
+
+            nav .button {
+                font-size: 10px;
+                padding: 12px;
+                gap: 8px;
+            }
+
+            .hero {
+                padding: 125px 0 70px;
+            }
+
+            .hero-grid,
+            .personal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: clamp(42px, 11vw, 54px);
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .sello {
+                --s: 128px;
+                gap: 12px;
+            }
+
+            .sello .txt b {
+                font-size: 23px;
+            }
+
+            .scroll-indicator {
+                margin-top: 38px;
+                gap: 12px;
+                font-size: 9px;
+            }
+
+            .personal,
+            .faq {
+                padding: 80px 0;
+            }
+
+            .story-grid {
+                width: 100%;
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .chapter-stack-space {
+                display: none;
+            }
+
+            .sticky-visual {
+                top: 72px;
+                height: 49svh;
+                min-height: 300px;
+                background: #e8ebe8;
+                z-index: 5;
+                overflow: hidden;
+            }
+
+            .phone {
+                width: 300px;
+                height: 610px;
+                flex-shrink: 0;
+                transform: scale(.54) rotate(-4deg);
+            }
+
+            .phone[data-stage="1"] {
+                transform: scale(.54) rotate(3deg);
+            }
+
+            .phone[data-stage="2"] {
+                transform: scale(.54);
+            }
+
+            .chapter {
+                position: relative;
+                top: auto;
+                min-height: 65svh;
+                padding: 50px 7%;
+                border-radius: 24px;
+            }
+
+            .chapter + .chapter {
+                margin-top: -18px;
+            }
+
+            .chapter-number {
+                font-size: 50px;
+                margin: 0;
+            }
+
+            .chapter h2 {
+                font-size: 42px;
+            }
+
+            .chapter p {
+                font-size: 15px;
+            }
+
+            .personal-photo img {
+                height: 420px;
+            }
+
+            .faq-heading {
+                margin-bottom: 38px;
+            }
+
+            .faq-item summary {
+                gap: 16px;
+                padding: 22px 0;
+                font-size: 21px;
+            }
+
+            .faq-answer {
+                padding-right: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .sello .nucleo::after {
+                display: none;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .finance {
+                height: auto;
+            }
+
+            .finance-pin {
+                position: relative;
+                top: auto;
+                height: auto;
+                min-height: calc(100svh - 86px);
+                overflow: visible;
+            }
+
+            .finance-fit {
+                min-height: 530px;
+            }
+
+            .story {
+                box-shadow: none;
+            }
+
+            .chapter,
+            .chapter:nth-child(n) {
+                position: relative;
+                top: auto;
+            }
+
+            .chapter + .chapter {
+                margin-top: 0;
+            }
+
+            .chapter-stack-space {
+                display: none;
+            }
+
+        }
+
+        @media (max-width: 1000px) {
+            .finance-pin {
+                top: 86px;
+                height: calc(100svh - 86px);
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-rows: auto minmax(0, 1fr);
+                gap: 10px;
+                padding: 22px 18px 42px;
+            }
+
+            .finance-copy h2 {
+                margin: 10px 0 8px;
+                font-size: clamp(30px, 8.6vw, 52px);
+            }
+
+            .finance-copy p {
+                font-size: 14px;
+            }
+
+            .finance-scene {
+                width: 390px;
+                height: 440px;
+            }
+
+            .finance-date {
+                font-size: 36px;
+            }
+
+            .finance-orb {
+                width: 70px;
+                height: 70px;
+            }
+
+            .finance-stats {
+                top: 82px;
+                gap: 7px;
+            }
+
+            .finance-stats > div {
+                padding: 10px;
+            }
+
+            .finance-number {
+                font-size: 20px;
+            }
+
+            .finance-daily {
+                display: none;
+            }
+
+            .finance-chart {
+                top: 172px;
+                height: 200px;
+            }
+
+            .finance-split {
+                top: 384px;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+            }
+
+            .finance-demo {
+                right: 0;
+                bottom: 10px;
+                left: 0;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .finance-pin {
+                top: 72px;
+                height: calc(100svh - 72px);
+                padding: 18px 16px 38px;
+                border-radius: 24px 24px 0 0;
+            }
+        }
+
+        @media (max-width: 1000px) and (max-height: 700px) {
+            .finance-pin {
+                gap: 4px;
+                padding: 10px 12px 30px;
+            }
+
+            .finance-time {
+                padding: 3px 9px;
+                font-size: 10px;
+            }
+
+            .finance-copy h2 {
+                margin: 6px 0 4px;
+                font-size: clamp(23px, 7vw, 30px);
+            }
+
+            .finance-copy p {
+                font-size: 12px;
+                line-height: 1.35;
+            }
+
+            .finance-scene {
+                height: 400px;
+            }
+
+            .finance-date {
+                font-size: 28px;
+            }
+
+            .finance-orb {
+                width: 52px;
+                height: 52px;
+            }
+
+            .finance-stats {
+                top: 70px;
+                gap: 6px;
+            }
+
+            .finance-stats > div {
+                padding: 7px;
+                font-size: 10px;
+            }
+
+            .finance-number {
+                font-size: 16px;
+            }
+
+            .finance-chart {
+                top: 148px;
+                height: 164px;
+                padding: 10px 12px;
+            }
+
+            .finance-legend {
+                gap: 8px;
+                margin-bottom: 6px;
+                font-size: 9px;
+            }
+
+            .finance-chart svg {
+                height: 115px;
+            }
+
+            .finance-split {
+                top: 322px;
+                gap: 7px;
+                padding: 10px 12px;
+                font-size: 10px;
+            }
+
+            .finance-bar {
+                height: 5px;
+            }
+
+            .finance-demo {
+                font-size: 8px;
+            }
+        }
+
+        @media (max-width: 1000px) and (prefers-reduced-motion: reduce) {
+            .finance-pin {
+                position: relative;
+                top: auto;
+                height: auto;
+                min-height: calc(100svh - 86px);
+                overflow: visible;
+            }
+
+            .finance-fit {
+                min-height: 440px;
+            }
+        }
+
+        @media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+            .finance-pin {
+                min-height: calc(100svh - 72px);
+                top: auto;
+                height: auto;
+                position: relative;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+
+<!-- NAVEGACIÓN -->
+
+<header>
+    <nav class="container">
+
+        <a href="#inicio" class="brand">
+
+            <svg viewBox="0 0 64 64"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-label="Logotipo JM2">
+
+                <rect width="64" height="64" rx="3"
+                      fill="#101e32"/>
+
+                <path d="M17 15V40Q17 49 8 49"
+                      stroke="#c4aa7a"
+                      stroke-width="2.5"
+                      fill="none"/>
+
+                <path d="M25 47V16L37 34L49 16V47"
+                      stroke="#c4aa7a"
+                      stroke-width="2.5"
+                      fill="none"/>
+
+                <path d="M42 54H54"
+                      stroke="#c4aa7a"
+                      stroke-width="2"/>
+
+            </svg>
+
+            <div>
+                <div class="brand-name">JM2.</div>
+                <div class="brand-subtitle">
+                    Fiscal & Tecnología
+                </div>
+            </div>
+
+        </a>
+
+        <div class="nav-links">
+            <a href="#experiencia">La experiencia</a>
+            <a href="#asesoria">Tu asesoría</a>
+            <a href="#preguntas-frecuentes">Preguntas frecuentes</a>
+        </div>
+
+        <a href="https://wa.me/34711552468?text=Hola%2C%20me%20gustar%C3%ADa%20conocer%20vuestro%20servicio%20de%20asesor%C3%ADa%20fiscal%20y%20tecnol%C3%B3gica." class="button" target="_blank" rel="noopener noreferrer">
+            Hablemos <span>↗</span>
+        </a>
+
+    </nav>
+</header>
+
+<!-- PORTADA -->
+
+<section class="hero" id="inicio">
+
+    <div class="container hero-grid">
+
+        <div>
+
+            <span class="eyebrow">
+                Asesoría personal · Mérida
+            </span>
+
+            <h1>
+                Un nuevo
+                <br>
+                concepto de
+                <br>
+                <em class="gold">asesoría.</em>
+            </h1>
+
+            <p>
+                Tienes un asesor de referencia que conoce tu
+                negocio. Gestión fiscal, facturación a medida y
+                tecnología conectadas para acompañarte todo el año.
+            </p>
+
+            <a class="sello" id="sello" href="#experiencia" aria-label="Descúbrelo: ir a la siguiente sección">
+                <span class="disco" aria-hidden="true">
+                    <svg class="anillo" viewBox="0 0 160 160">
+                        <defs>
+                            <path id="sello-circ" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/>
+                        </defs>
+                        <text>
+                            <textPath href="#sello-circ" textLength="385" lengthAdjust="spacing">Descúbrelo · Asesoría personal · Mérida ·</textPath>
+                        </text>
+                    </svg>
+                    <span class="aro"></span>
+                    <span class="nucleo">
+                        <span class="mono">JM</span>
+                        <svg class="flecha" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 4v15M6 13l6 6 6-6"/>
+                        </svg>
+                    </span>
+                </span>
+                <span class="txt">
+                    <b>Descú<em>brelo</em></b>
+                </span>
+            </a>
+
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                DESLIZA PARA DESCUBRIRLO
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STORYSCROLL -->
+
+<section class="story" id="experiencia">
+
+    <div class="container story-grid">
+
+        <div class="sticky-visual">
+
+            <div class="phone" id="phone" data-stage="0">
+
+                <div class="notch"></div>
+
+                <div class="phone-status">
+                    <span>9:41</span>
+                    <span>● ▰</span>
+                </div>
+
+                <!-- PANTALLA 1 -->
+
+                <div class="screen active" data-screen="0">
+
+                    <div class="app-logo">JM2.</div>
+                    <div class="app-label">
+                        Facturación conectada
+                    </div>
+
+                    <h3>Factura emitida</h3>
+
+                    <div class="balance-card">
+                        <small>Factura F-045 · Café Central</small>
+                        <strong>1.210 €</strong>
+                        <span class="positive">
+                            ✓ Enviada a tu asesor
+                        </span>
+                    </div>
+
+                    <div class="transaction">
+                        <div>
+                            Base imponible
+                            <small>Instalación eléctrica</small>
+                        </div>
+                        <strong>1.000 €</strong>
+                    </div>
+
+                    <div class="transaction">
+                        <div>
+                            IVA (21%)
+                        </div>
+                        <strong>210 €</strong>
+                    </div>
+
+                    <div class="transaction">
+                        <div>
+                            Estado
+                        </div>
+                        <strong>Recibida</strong>
+                    </div>
+
+                    <div class="app-button">
+                        Ver factura
+                    </div>
+
+                </div>
+
+                <!-- PANTALLA 2 -->
+
+                <div class="screen" data-screen="1">
+
+                    <div class="app-logo">JM2.</div>
+                    <div class="app-label">
+                        Gestión de gastos
+                    </div>
+
+                    <h3>Foto a la factura</h3>
+
+                    <div class="scan-area">
+
+                        <div class="invoice-paper">
+
+                            <h4>FACTURA</h4>
+
+                            <p>
+                                Suministros Rivera<br>
+                                Factura nº 2026-0182
+                            </p>
+
+                            <hr>
+
+                            <p>
+                                Material eléctrico<br>
+                                Base imponible: 240,00 €<br>
+                                IVA: 50,40 €
+                            </p>
+
+                            <hr>
+
+                            <strong>
+                                TOTAL: 290,40 €
+                            </strong>
+
+                        </div>
+
+                        <div class="scan-line"></div>
+
+                    </div>
+
+                    <div class="scan-success">
+                        ✓ Datos reconocidos automáticamente
+                    </div>
+
+                    <div class="transaction">
+                        <span>Categoría</span>
+                        <strong>Materiales</strong>
+                    </div>
+
+                    <div class="transaction">
+                        <span>Estado</span>
+                        <strong>En revisión</strong>
+                    </div>
+
+                    <div class="app-button">
+                        Enviar a mi asesor
+                    </div>
+
+                </div>
+
+                <!-- PANTALLA 3 -->
+
+                <div class="screen" data-screen="2">
+
+                    <div class="app-logo">JM2.</div>
+                    <div class="app-label">
+                        Tu asesoría personal
+                    </div>
+
+                    <div class="advisor">
+
+                        <div class="avatar">JM</div>
+
+                        <div>
+                            <strong>Tu asesor JM2</strong>
+                            <small>Atención personalizada</small>
+                        </div>
+
+                    </div>
+
+                    <div class="message">
+                        Buenos días. He revisado tus gastos
+                        y actualizado tu previsión fiscal
+                        del trimestre.
+                    </div>
+
+                    <div class="message sent">
+                        Perfecto. ¿Cuánto debería reservar
+                        para los impuestos?
+                    </div>
+
+                    <div class="message">
+                        Puedes consultar la estimación
+                        actualizada desde tu panel.
+                        Revisaremos los importes antes
+                        de presentar los modelos.
+                    </div>
+
+                    <div class="mini-grid">
+
+                        <div class="mini-card">
+                            <small>IVA estimado</small>
+                            <strong>842 €</strong>
+                        </div>
+
+                        <div class="mini-card">
+                            <small>IRPF estimado</small>
+                            <strong>610 €</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="app-button">
+                        Consultar con mi asesor
+                    </div>
+
+                </div>
+
+                <!-- PANTALLA 4 -->
+
+                <div class="screen" data-screen="3">
+
+                    <div class="app-logo">JM2.</div>
+                    <div class="app-label">
+                        Cierre del primer trimestre
+                    </div>
+
+                    <h3>Modelos presentados</h3>
+
+                    <div class="mini-grid model-grid">
+
+                        <div class="mini-card">
+                            <small>Modelo 303 · IVA</small>
+                            <strong>1.840 €</strong>
+                            <span class="model-status">Presentado ✓</span>
+                        </div>
+
+                        <div class="mini-card">
+                            <small>Modelo 130 · IRPF</small>
+                            <strong>1.260 €</strong>
+                            <span class="model-status">Presentado ✓</span>
+                        </div>
+
+                    </div>
+
+                    <div class="scan-success">
+                        ✓ Declaraciones presentadas
+                    </div>
+
+                    <div class="message">
+                        Justificantes e instrucciones de pago
+                        disponibles en tu app.
+                    </div>
+
+                    <div class="app-button">
+                        Consultar justificantes
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CAPÍTULOS DE LA HISTORIA -->
+
+        <div class="chapters">
+
+            <article class="chapter" data-chapter="0">
+
+                <div class="chapter-number">01.</div>
+
+                <span class="eyebrow">
+                    Facturación conectada
+                </span>
+
+                <h2>
+                    Factura emitida.
+                    <br>
+                    <em class="gold">Asesor informado.</em>
+                </h2>
+
+                <p>
+                    Emite la factura desde tu sistema y tu
+                    asesor la recibe al instante, lista para
+                    revisar.
+                </p>
+
+                <p style="margin-top:20px">
+                    Sin volver a introducir los datos ni
+                    esperar a final de trimestre.
+                </p>
+
+            </article>
+
+            <article class="chapter" data-chapter="1">
+
+                <div class="chapter-number">02.</div>
+
+                <span class="eyebrow">
+                    Tu documentación, conectada
+                </span>
+
+                <h2>
+                    Una foto.
+                    <br>
+                    <em class="gold">Y listo.</em>
+                </h2>
+
+                <p>
+                    Haz una foto a la factura: la aplicación
+                    reconoce sus datos y comparte la
+                    documentación directamente con tu asesor.
+                </p>
+
+                <p style="margin-top:20px">
+                    Sin carpetas, sin intercambios interminables
+                    de correos y sin buscar facturas cuando
+                    termina el trimestre.
+                </p>
+
+            </article>
+
+            <article class="chapter" data-chapter="2">
+
+                <div class="chapter-number">03.</div>
+
+                <span class="eyebrow">
+                    Asesoramiento de verdad
+                </span>
+
+                <h2>
+                    Tu asesor.
+                    <br>
+                    <em class="gold">Siempre cerca.</em>
+                </h2>
+
+                <p>
+                    Un profesional que conoce tu actividad,
+                    revisa tu documentación y te acompaña
+                    durante todo el año.
+                </p>
+
+                <p style="margin-top:20px">
+                    La tecnología nos conecta.
+                    La atención personal nos diferencia.
+                </p>
+
+            </article>
+
+            <article class="chapter" data-chapter="3">
+
+                <div class="chapter-number">04.</div>
+
+                <span class="eyebrow">
+                    Cierre del primer trimestre
+                </span>
+
+                <h2>
+                    Llega el trimestre.
+                    <br>
+                    <em class="gold">Está todo hecho.</em>
+                </h2>
+
+                <p>
+                    Preparamos tus modelos y te informamos de
+                    importes y plazos. Con tu conformidad y
+                    autorización, los presentamos y archivamos
+                    los justificantes.
+                </p>
+
+            </article>
+
+            <div class="chapter-stack-space" aria-hidden="true"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PREVISIÓN FINANCIERA -->
+
+<section class="finance" id="prevision">
+
+    <div class="finance-pin" id="finance-pin">
+
+        <div class="finance-copy">
+            <span class="finance-time">13:00 · Miras tus números</span>
+            <h2>Tus impuestos, previstos cada día.</h2>
+            <p>
+                Consulta ingresos, gastos y la estimación de IVA e IRPF
+                a medida que avanza el trimestre. Así sabes cuánto
+                conviene reservar.
+            </p>
+        </div>
+
+        <div class="finance-fit">
+
+            <div class="finance-scene" id="finance-scene">
+
+                <div class="finance-day">
+                    <div>
+                        <small>Previsión a día</small>
+                        <span class="finance-date" id="forecast-date">1 de enero</span>
+                    </div>
+                    <div class="finance-orb" aria-label="Progreso del trimestre">
+                        <i id="forecast-ring"></i>
+                        <span id="forecast-percent">0 %</span>
+                    </div>
+                </div>
+
+                <div class="finance-stats" role="group" aria-label="Resumen del trimestre">
+                    <div>
+                        Ingresos
+                        <span class="finance-number" id="forecast-income">0 €</span>
+                        <em class="finance-daily" id="forecast-income-daily"></em>
+                    </div>
+                    <div>
+                        Gastos
+                        <span class="finance-number" id="forecast-expenses">0 €</span>
+                        <em class="finance-daily" id="forecast-expenses-daily"></em>
+                    </div>
+                    <div class="finance-reserve">
+                        A reservar
+                        <span class="finance-number" id="forecast-reserve">0 €</span>
+                        <em class="finance-daily">IVA + IRPF estimados</em>
+                    </div>
+                </div>
+
+                <div class="finance-chart">
+                    <div class="finance-legend" aria-hidden="true">
+                        <span><i class="income-key"></i>Ingresos acumulados</span>
+                        <span><i class="expense-key"></i>Gastos acumulados</span>
+                    </div>
+
+                    <svg viewBox="0 0 600 140"
+                         preserveAspectRatio="none"
+                         role="img"
+                         aria-label="Ingresos y gastos acumulados del trimestre">
+                        <path d="M0 139H600M0 93H600M0 47H600M0 1H600"
+                              fill="none"
+                              stroke="#dedfdc"/>
+                        <path id="forecast-income-line"
+                              fill="none"
+                              stroke="#ad9262"
+                              stroke-width="4"
+                              stroke-linejoin="round"/>
+                        <path id="forecast-expense-line"
+                              fill="none"
+                              stroke="#8c98a8"
+                              stroke-width="4"
+                              stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div class="finance-split">
+                    <div class="finance-tax">
+                        <span>IVA estimado <b id="forecast-iva">0 €</b></span>
+                        <div class="finance-bar" aria-hidden="true"><i id="forecast-iva-bar"></i></div>
+                    </div>
+                    <div class="finance-tax">
+                        <span>IRPF estimado <b id="forecast-irpf">0 €</b></span>
+                        <div class="finance-bar" aria-hidden="true"><i id="forecast-irpf-bar"></i></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="finance-demo">
+            Datos ficticios. La previsión es una estimación, no la liquidación final.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ATENCIÓN EN EL DESPACHO -->
+
+<section class="personal" id="asesoria">
+
+    <div class="container personal-grid">
+
+        <div class="personal-photo reveal">
+
+            <img
+                src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85"
+                alt="Imagen ilustrativa de una reunión de asesoramiento profesional"
+                loading="lazy"
+            >
+
+            <div class="photo-label">
+
+                <strong>Las personas, primero.</strong>
+
+                <small>
+                    Atención directa y personalizada
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="reveal">
+
+            <span class="eyebrow">
+                El valor de la confianza
+            </span>
+
+            <h2>
+                La tecnología
+                no sustituye
+                <em class="gold">a las personas.</em>
+            </h2>
+
+            <p>
+                Nos sentamos contigo. Conocemos tu actividad,
+                entendemos tus necesidades y diseñamos una
+                solución que encaje con tu manera de trabajar.
+            </p>
+
+            <p>
+                No queremos ser simplemente el profesional
+                que presenta tus impuestos. Queremos ser
+                quien te ayuda a gestionar mejor tu negocio.
+            </p>
+
+            <p>
+                Atención cercana, directa y sin intermediarios.
+            </p>
+
+            <div class="signature">
+                Jonatan Murillo
+            </div>
+
+            <small style="color:#657080">
+                Fundador de JM2
+            </small>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PREGUNTAS FRECUENTES -->
+
+<section class="faq" id="preguntas-frecuentes">
+    <div class="container">
+        <div class="faq-heading reveal">
+            <span class="eyebrow">Resolvemos tus dudas</span>
+            <h2>Preguntas <em class="gold">frecuentes.</em></h2>
+            <p class="faq-intro">
+                Una primera aproximación a cómo trabajamos y a lo que JM2 puede hacer por tu negocio.
+            </p>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>¿A quién va dirigida la asesoría de JM2?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Está pensada para autónomos y negocios que buscan una gestión fiscal cercana,
+                        acompañada de herramientas tecnológicas adaptadas a su actividad.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Qué incluye la asesoría fiscal?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Te ayudamos con tus obligaciones fiscales, la revisión de documentación
+                        y la preparación de impuestos, con acompañamiento durante todo el año.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Tendré un asesor de referencia?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Sí. Queremos que cuentes con una persona de referencia que conozca tu negocio
+                        y te atienda de forma directa, cercana y sin intermediarios.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Cómo envío facturas y gastos a la asesoría?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Puedes emitir facturas desde tu sistema de facturación para que lleguen
+                        directamente a tu asesor. Para los gastos, haces una foto a la factura
+                        y compartes el documento desde la aplicación.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Qué servicios tecnológicos ofrecéis?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Te ayudamos a mejorar cómo funciona y cómo se presenta tu negocio: automatización
+                        de procesos, aplicación de inteligencia artificial, creación o mejora del Perfil
+                        de Empresa en Google (Google Business Profile), diseño y desarrollo de páginas web
+                        y otras soluciones digitales.
+                        Estudiamos contigo qué puede aportarte valor y priorizamos lo que necesitas.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Cómo se pagan los servicios tecnológicos?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Antes de definir la cuota, estudiamos tu actividad y tus necesidades de asesoría
+                        y tecnología. La propuesta reúne en una cuota mensual los servicios acordados;
+                        el importe depende del alcance y la dedicación que necesites. Te explicamos qué
+                        incluye antes de empezar.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>¿Dónde está JM2 y cómo puedo contactar?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Estamos en Mérida, Extremadura. Puedes llamarnos al
+                        <a href="tel:+34711552468">711 55 24 68</a> o escribirnos desde el botón
+                        «Hablemos».
+                    </p>
+                </div>
+            </details>
+        </div>
+    </div>
+</section>
+
+<footer>
+
+    <div class="container footer-grid">
+
+        <div>
+            <div class="brand-name">JM2.</div>
+            <div class="brand-subtitle">
+                Fiscal & Tecnología
+            </div>
+        </div>
+
+        <div>
+            <p>Asesoría fiscal y tecnológica para autónomos</p>
+            <p>Mérida · Extremadura</p>
+        </div>
+
+        <div>
+            <p>
+                <a href="tel:+34711552468">
+                    711 55 24 68
+                </a>
+            </p>
+
+            <p>
+                <a href="https://jm2-tech.es">
+                    www.jm2-tech.es
+                </a>
+            </p>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    // Barra superior de progreso.
+
+    function updateProgress() {
+        const total =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        const progress = total > 0
+            ? window.scrollY / total * 100
+            : 0;
+
+        document.getElementById('progress').style.width =
+            progress + '%';
+    }
+
+    window.addEventListener(
+        'scroll',
+        updateProgress,
+        { passive: true }
+    );
+
+    updateProgress();
+
+    // Animaciones de entrada.
+
+    const revealObserver = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add('visible');
+
+                    revealObserver.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.reveal').forEach(element => {
+        revealObserver.observe(element);
+    });
+
+    // Storyscroll: cambio de pantalla del smartphone.
+
+    const phone = document.getElementById('phone');
+
+    const screens = document.querySelectorAll('.screen');
+
+    const chapters = document.querySelectorAll('.chapter');
+
+    let currentStage = -1;
+
+    function changeStage(stage) {
+
+        if (currentStage === stage) return;
+
+        currentStage = stage;
+
+        phone.dataset.stage = stage;
+
+        screens.forEach(screen => {
+
+            screen.classList.toggle(
+                'active',
+                Number(screen.dataset.screen) === stage
+            );
+
+        });
+
+    }
+
+    function updateStory() {
+
+        const trigger = window.innerWidth <= 700
+            ? window.innerHeight * 0.80
+            : window.innerHeight * 0.55;
+
+        let stage = 0;
+
+        chapters.forEach(chapter => {
+
+            const rect = chapter.getBoundingClientRect();
+
+            if (rect.top <= trigger) {
+                stage = Number(chapter.dataset.chapter);
+            }
+
+        });
+
+        changeStage(stage);
+
+    }
+
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+
+        if (!ticking) {
+
+            requestAnimationFrame(() => {
+
+                updateStory();
+
+                ticking = false;
+
+            });
+
+            ticking = true;
+
+        }
+
+    }, { passive: true });
+
+    window.addEventListener('resize', updateStory);
+
+    updateStory();
+
+    // Previsión diaria vinculada al avance por la sección.
+
+    const forecastDays = 90;
+    const quarterIncome = 24850;
+    const quarterExpenses = 8420;
+    const currencyFormat = new Intl.NumberFormat(
+        'es-ES',
+        { useGrouping: 'always' }
+    );
+    const financeSection = document.getElementById('prevision');
+    const financePin = document.getElementById('finance-pin');
+    const financeFit = financePin.querySelector('.finance-fit');
+    const financeScene = document.getElementById('finance-scene');
+    const forecastDate = document.getElementById('forecast-date');
+    const forecastRing = document.getElementById('forecast-ring');
+    const forecastPercent = document.getElementById('forecast-percent');
+    const incomeLine = document.getElementById('forecast-income-line');
+    const expenseLine = document.getElementById('forecast-expense-line');
+    const forecastIvaBar = document.getElementById('forecast-iva-bar');
+    const forecastIrpfBar = document.getElementById('forecast-irpf-bar');
+
+    function createCumulativeSeries(total, seed) {
+
+        const weights = Array.from({ length: forecastDays }, (_, index) => {
+            const value = Math.abs(Math.sin((index + 1) * seed)) % 1;
+            return value > 0.35 ? value : 0;
+        });
+
+        const weightTotal = weights.reduce((sum, value) => sum + value, 0);
+
+        if (weightTotal === 0) {
+            return weights.map((_, index) =>
+                Math.round(total * (index + 1) / forecastDays)
+            );
+        }
+
+        let cumulativeWeight = 0;
+
+        return weights.map(weight => {
+            cumulativeWeight += weight;
+            return Math.round(total * cumulativeWeight / weightTotal);
+        });
+
+    }
+
+    const incomeSeries = createCumulativeSeries(quarterIncome, 12.9898);
+    const expenseSeries = createCumulativeSeries(quarterExpenses, 78.233);
+
+    function clamp(value) {
+        return Math.max(0, Math.min(1, value));
+    }
+
+    function formatCurrency(value) {
+        return currencyFormat.format(Math.round(value)) + ' €';
+    }
+
+    function formatQuarterDate(day) {
+
+        if (day < 31) {
+            return (day + 1) + ' de enero';
+        }
+
+        if (day < 59) {
+            return (day - 30) + ' de febrero';
+        }
+
+        return (day - 58) + ' de marzo';
+
+    }
+
+    function createGraphPath(series, day) {
+
+        return series.slice(0, day + 1).map((value, index) => {
+            const x = index * 600 / (forecastDays - 1);
+            const y = 139 - value / quarterIncome * 138;
+
+            return (index === 0 ? 'M' : 'L') +
+                x.toFixed(1) + ' ' + y.toFixed(1);
+        }).join(' ');
+
+    }
+
+    function layoutForecast() {
+
+        const bounds = financeFit.getBoundingClientRect();
+        const sceneStyle = window.getComputedStyle(financeScene);
+        const sceneWidth = parseFloat(sceneStyle.width);
+        const sceneHeight = parseFloat(sceneStyle.height);
+
+        if (bounds.width === 0 || bounds.height === 0 ||
+            sceneWidth === 0 || sceneHeight === 0) {
+            return;
+        }
+
+        const maxScale = window.innerWidth <= 1000 ? 1.25 : 1.15;
+        const scale = Math.min(
+            maxScale,
+            bounds.width / sceneWidth,
+            bounds.height / sceneHeight
+        );
+
+        financeScene.style.setProperty('--finance-scale', scale);
+
+    }
+
+    function updateForecast() {
+
+        const scrollRange = financeSection.offsetHeight - financePin.offsetHeight;
+        const topOffset = window.innerWidth <= 700 ? 72 : 86;
+        const sectionTop = financeSection.getBoundingClientRect().top;
+        const scrollProgress = reducedMotion
+            ? 1
+            : scrollRange > 0
+                ? clamp((topOffset - sectionTop) / scrollRange)
+                : 0;
+        const progress = clamp((scrollProgress - .04) / .84);
+        const day = Math.round(progress * (forecastDays - 1));
+        const income = incomeSeries[day];
+        const expenses = expenseSeries[day];
+        const incomeToday = income - (incomeSeries[day - 1] || 0);
+        const expensesToday = expenses - (expenseSeries[day - 1] || 0);
+        const netProgress = Math.max(
+            0,
+            income - expenses
+        ) / (quarterIncome - quarterExpenses);
+        const estimatedIva = Math.round(1840 * netProgress);
+        const estimatedIrpf = Math.round(1260 * netProgress);
+        const dayProgress = (day + 1) / forecastDays;
+
+        forecastDate.textContent = formatQuarterDate(day);
+        forecastPercent.textContent =
+            Math.round(dayProgress * 100) + ' %';
+        forecastRing.style.setProperty('--progress', dayProgress);
+
+        document.getElementById('forecast-income').textContent =
+            formatCurrency(income);
+        document.getElementById('forecast-income-daily').textContent =
+            'Hoy: +' + formatCurrency(incomeToday);
+        document.getElementById('forecast-expenses').textContent =
+            formatCurrency(expenses);
+        document.getElementById('forecast-expenses-daily').textContent =
+            'Hoy: ' + formatCurrency(expensesToday);
+        document.getElementById('forecast-iva').textContent =
+            formatCurrency(estimatedIva);
+        document.getElementById('forecast-irpf').textContent =
+            formatCurrency(estimatedIrpf);
+        document.getElementById('forecast-reserve').textContent =
+            formatCurrency(estimatedIva + estimatedIrpf);
+
+        forecastIvaBar.style.setProperty(
+            '--progress',
+            clamp(estimatedIva / 1840)
+        );
+        forecastIrpfBar.style.setProperty(
+            '--progress',
+            clamp(estimatedIrpf / 1260)
+        );
+        incomeLine.setAttribute('d', createGraphPath(incomeSeries, day));
+        expenseLine.setAttribute('d', createGraphPath(expenseSeries, day));
+
+    }
+
+    let forecastQueued = false;
+
+    function scheduleForecastUpdate() {
+
+        if (forecastQueued) {
+            return;
+        }
+
+        forecastQueued = true;
+
+        requestAnimationFrame(() => {
+            forecastQueued = false;
+            updateForecast();
+        });
+
+    }
+
+    window.addEventListener(
+        'scroll',
+        scheduleForecastUpdate,
+        { passive: true }
+    );
+    window.addEventListener('resize', () => {
+        layoutForecast();
+        updateForecast();
+    });
+
+    layoutForecast();
+    updateForecast();
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+            layoutForecast();
+            updateForecast();
+        });
+    }
+
+    const seal = document.getElementById('sello');
+
+    if (seal) {
+        const disc = seal.querySelector('.disco');
+        const finePointer = window.matchMedia(
+            '(hover: hover) and (pointer: fine)'
+        ).matches;
+        const sealReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        if (finePointer && !sealReducedMotion) {
+            seal.addEventListener('pointermove', event => {
+                const bounds = disc.getBoundingClientRect();
+                const x = event.clientX - (bounds.left + bounds.width / 2);
+                const y = event.clientY - (bounds.top + bounds.height / 2);
+                const offsetX = Math.max(-10, Math.min(10, x * .18));
+                const offsetY = Math.max(-10, Math.min(10, y * .18));
+
+                disc.style.transform =
+                    `translate(${offsetX}px, ${offsetY}px)`;
+            });
+
+            seal.addEventListener('pointerleave', () => {
+                disc.style.transform = '';
+            });
+        }
+
+        seal.addEventListener('click', event => {
+            const destination = document.querySelector(
+                seal.getAttribute('href')
+            );
+
+            if (!destination) {
+                return;
+            }
+
+            event.preventDefault();
+
+            if (!sealReducedMotion) {
+                const ripple = document.createElement('span');
+                ripple.className = 'onda';
+                disc.appendChild(ripple);
+                window.setTimeout(() => ripple.remove(), 900);
+            }
+
+            seal.classList.add('pulsado');
+            window.setTimeout(() => seal.classList.remove('pulsado'), 180);
+            window.setTimeout(() => {
+                destination.scrollIntoView({
+                    behavior: sealReducedMotion ? 'auto' : 'smooth'
+                });
+            }, sealReducedMotion ? 0 : 260);
+        });
+    }
+
+</script>
+
+</body>
+</html>
